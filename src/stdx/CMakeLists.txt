@@ -25,7 +25,11 @@ if(DEFINED CHIR_FLATC_SOURCE_FILES)
 endif()
 
 message(STATUS "CMAKE_BUILD_STAGE ${CMAKE_BUILD_STAGE}")
-if(NOT CANGJIE_CJPM_BUILD_TYPE AND NOT TRIPLE STREQUAL "arm-linux-ohos")
+# The syntax native FFI references compiler AST fields (e.g. MacroInvocation::macroCallDiagInfo) that
+# are absent in some toolchain versions and is not consumed by cjpm. Default OFF so stdx builds against
+# such toolchains; re-enable with -DSTDX_BUILD_SYNTAX=ON when the toolchain's AST headers match.
+option(STDX_BUILD_SYNTAX "Build the stdx.syntax compiler-plugin package (needs matching toolchain AST headers)" OFF)
+if(STDX_BUILD_SYNTAX AND NOT CANGJIE_CJPM_BUILD_TYPE AND NOT TRIPLE STREQUAL "arm-linux-ohos")
     add_subdirectory(syntax)
 endif()
 

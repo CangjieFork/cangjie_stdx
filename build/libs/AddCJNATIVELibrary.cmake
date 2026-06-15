@@ -1097,7 +1097,8 @@ add_cangjie_library(
     SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/stdx/actors/macros
     DEPENDS ${ACTORS_MACROS_DEPENDENCIES})
 
-if(NOT CANGJIE_CJPM_BUILD_TYPE)
+option(STDX_BUILD_SYNTAX "Build the stdx.syntax compiler-plugin package (needs matching toolchain AST headers)" OFF)
+if(STDX_BUILD_SYNTAX AND NOT CANGJIE_CJPM_BUILD_TYPE)
     if(DARWIN)
         set(syntaxFFI_flags -lc++)
     elseif(OHOS)

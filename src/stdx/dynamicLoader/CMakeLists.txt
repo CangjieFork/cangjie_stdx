@@ -16,8 +16,9 @@ add_library(${libname}-auto-objs OBJECT ${openssl_ffi_src})
 add_library(${libname}-strong-objs OBJECT ${openssl_ffi_src})
 target_compile_definitions(${libname}-auto-objs PRIVATE CANGJIE_OPENSSL_RESOLVE_AUTO=1)
 target_compile_definitions(${libname}-strong-objs PRIVATE CANGJIE_OPENSSL_RESOLVE_STRONG=1)
-target_compile_options(${libname}-auto-objs PRIVATE -Wno-deprecated-declarations)
-target_compile_options(${libname}-strong-objs PRIVATE -Wno-deprecated-declarations)
+target_compile_options(${libname}-objs PRIVATE -Wno-deprecated-declarations -Wno-cast-function-type-mismatch)
+target_compile_options(${libname}-auto-objs PRIVATE -Wno-deprecated-declarations -Wno-cast-function-type-mismatch)
+target_compile_options(${libname}-strong-objs PRIVATE -Wno-deprecated-declarations -Wno-cast-function-type-mismatch)
 
 
 if(CANGJIE_CODEGEN_CJNATIVE_BACKEND)
